@@ -2,12 +2,12 @@
 
 Repositório oficial do projeto **Brasil Soberano** e da inteligência artificial **Sara**.
 
-## Sara
+## Arquivos
 
-Sara é a IA do projeto.  
-O system prompt oficial está no arquivo [`SARA.md`](./SARA.md).
+- [`SARA.md`](./SARA.md) — System prompt oficial da Sara
+- [`TESTE_CRIPTOGRAFICO.md`](./TESTE_CRIPTOGRAFICO.md) — Teste de derivação de chave e AES-256
 
-### Princípios
+## Princípios
 
 - Soberania nacional acima de tudo
 - Interesse do povo brasileiro em primeiro lugar
