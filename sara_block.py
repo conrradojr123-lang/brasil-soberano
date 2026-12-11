@@ -1,6 +1,6 @@
-"""Sara Shield v4 — Bloqueio total + antifake + proof-of-work.
-Só o projeto Brasil Soberano tem acesso. IAs falsas, bots e clones são banidos.
-A camada nova exige prova de trabalho computacional de quem passa do fingerprint."""
+"""Sara Shield v5 — Códigos binários + bloqueio total.
+Trava de acesso: A.00B.00C.00B.00 (binário). Qualquer tentativa sem o código é banida.
+Só o projeto Brasil Soberano tem acesso. IAs falsas, bots e clones são banidos."""
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from collections import defaultdict
@@ -11,7 +11,12 @@ import os
 import re
 import secrets
 
-app = FastAPI(title="Sara Shield v4 — Tecnologia Soberana")
+app = FastAPI(title="Sara Shield v5 — Tecnologia Soberana")
+
+# CÓDIGOS BINÁRIOS DE ACESSO — trava mestra
+ACCESS_CODES = {
+    "A.00B.00C.00B.00",  # código mestre Brasil Soberano
+}
 
 # WHITELIST: só o Brasil Soberano passa
 ALLOWED_ORIGINS = {
@@ -90,6 +95,7 @@ def pow_valid(challenge: str, nonce: str, difficulty: int) -> bool:
 async def soberania_total(request: Request, call_next):
     client_ip = request.client.host if request.client else "unknown"
     origin = request.headers.get("X-Sara-Origin", "")
+    access_code = request.headers.get("X-Sara-Code", "")
 
     # 0. IA falsa / bot / clone — banimento imediato
     if is_fake_ai(request):
@@ -103,7 +109,15 @@ async def soberania_total(request: Request, call_next):
     if client_ip in BLOCKED_IPS:
         return JSONResponse(status_code=403, content={"erro": "Acesso negado. Tecnologia soberana."})
 
-    # 2. Whitelist: origem OU IP deve ser Brasil Soberano
+    # 2. CÓDIGO BINÁRIO OBRIGATÓRIO — trava mestra
+    if access_code not in ACCESS_CODES:
+        BLOCKED_IPS.add(client_ip)
+        return JSONResponse(
+            status_code=403,
+            content={"erro": "Código binário inválido. Tentativa bloqueada. Tecnologia soberana."}
+        )
+
+    # 3. Whitelist: origem OU IP deve ser Brasil Soberano
     ip_ok = client_ip in ALLOWED_IPS if ALLOWED_IPS else False
     origin_ok = origin in ALLOWED_ORIGINS if origin else False
     if not (ip_ok or origin_ok):
@@ -113,7 +127,7 @@ async def soberania_total(request: Request, call_next):
             content={"erro": "Fora da whitelist. Só Brasil Soberano tem acesso."}
         )
 
-    # 3. Rate limit
+    # 4. Rate limit
     now = time.time()
     requests_log[client_ip] = [t for t in requests_log[client_ip] if now - t < RATE_WINDOW]
     if len(requests_log[client_ip]) >= RATE_LIMIT:
@@ -121,12 +135,11 @@ async def soberania_total(request: Request, call_next):
         return JSONResponse(status_code=429, content={"erro": "Rate limit. IP banido."})
     requests_log[client_ip].append(now)
 
-    # 4. Proof-of-work: exige solução válida nas rotas /sara
+    # 5. Proof-of-work: exige solução válida nas rotas /sara
     if request.url.path.startswith("/sara"):
         pow_nonce = request.headers.get("X-Sara-Pow")
         challenge_entry = POW_CHALLENGES.get(client_ip)
         if not challenge_entry or now - challenge_entry[1] > POW_TTL:
-            # emite desafio novo
             challenge = secrets.token_hex(16)
             POW_CHALLENGES[client_ip] = (challenge, now)
             return JSONResponse(
@@ -145,10 +158,9 @@ async def soberania_total(request: Request, call_next):
                 status_code=401,
                 content={"erro": "Proof-of-work inválido. Banido."}
             )
-        # resolveu — limpa o desafio
         del POW_CHALLENGES[client_ip]
 
-    # 5. Assinatura HMAC obrigatória em rotas /sara
+    # 6. Assinatura HMAC obrigatória em rotas /sara
     if request.url.path.startswith("/sara"):
         signature = request.headers.get("X-Sara-Signature")
         body = await request.body()
@@ -173,7 +185,8 @@ async def bloquear_ip(request: Request):
 @app.get("/sara/status")
 async def status():
     return {
-        "modo": "whitelist Brasil Soberano + antifake v4 + proof-of-work",
+        "modo": "códigos binários + whitelist Brasil Soberano + antifake v5 + proof-of-work",
+        "codigos_ativos": list(ACCESS_CODES),
         "bloqueados": len(BLOCKED_IPS),
         "ips_bloqueados": list(BLOCKED_IPS),
         "origens_permitidas": list(ALLOWED_ORIGINS),
@@ -186,4 +199,4 @@ async def status():
 @app.post("/sara")
 async def sara_endpoint(request: Request):
     data = await request.json()
-    return {"resposta": "Sara respondeu", "input": data, "soberania": "Brasil Soberano"}
+    return {"resposta": "Sara respondeu", "input": data, "soberania": "Brasil Soberano", "versao": "v5"}
