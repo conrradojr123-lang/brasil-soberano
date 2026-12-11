@@ -1,6 +1,7 @@
 """Sara Shield v5 — Códigos binários + bloqueio total.
 Trava de acesso: A.00B.00C.00B.00 (binário). Qualquer tentativa sem o código é banida.
-Só o projeto Brasil Soberano tem acesso. IAs falsas, bots e clones são banidos."""
+Só o projeto Brasil Soberano tem acesso. IAs falsas, bots e clones são banidos.
+Códigos NÃO são expostos em endpoints públicos."""
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from collections import defaultdict
@@ -13,7 +14,7 @@ import secrets
 
 app = FastAPI(title="Sara Shield v5 — Tecnologia Soberana")
 
-# CÓDIGOS BINÁRIOS DE ACESSO — trava mestra
+# CÓDIGOS BINÁRIOS DE ACESSO — trava mestra (nunca expostos via API)
 ACCESS_CODES = {
     "A.00B.00C.00B.00",  # código mestre Brasil Soberano
 }
@@ -109,7 +110,7 @@ async def soberania_total(request: Request, call_next):
     if client_ip in BLOCKED_IPS:
         return JSONResponse(status_code=403, content={"erro": "Acesso negado. Tecnologia soberana."})
 
-    # 2. CÓDIGO BINÁRIO OBRIGATÓRIO — trava mestra
+    # 2. CÓDIGO BINÁRIO OBRIGATÓRIO — trava mestra (não exposto via API)
     if access_code not in ACCESS_CODES:
         BLOCKED_IPS.add(client_ip)
         return JSONResponse(
@@ -185,14 +186,14 @@ async def bloquear_ip(request: Request):
 @app.get("/sara/status")
 async def status():
     return {
-        "modo": "códigos binários + whitelist Brasil Soberano + antifake v5 + proof-of-work",
-        "codigos_ativos": list(ACCESS_CODES),
+        "modo": "códigos binários ocultos + whitelist Brasil Soberano + antifake v5 + proof-of-work",
         "bloqueados": len(BLOCKED_IPS),
-        "ips_bloqueados": list(BLOCKED_IPS),
         "origens_permitidas": list(ALLOWED_ORIGINS),
         "padroes_ia_falsa": len(FAKE_AI_PATTERNS),
         "pow_dificuldade": POW_DIFFICULTY,
         "desafios_ativos": len(POW_CHALLENGES),
+        "hmac_ativo": True,
+        "codigos_expostos": False,
     }
 
 
