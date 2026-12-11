@@ -1,5 +1,6 @@
-"""Sara Shield v3 — Bloqueio total + detecção de IAs falsas.
-Só o projeto Brasil Soberano tem acesso. IAs falsas, bots e clones são banidos na hora."""
+"""Sara Shield v4 — Bloqueio total + antifake + proof-of-work.
+Só o projeto Brasil Soberano tem acesso. IAs falsas, bots e clones são banidos.
+A camada nova exige prova de trabalho computacional de quem passa do fingerprint."""
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from collections import defaultdict
@@ -8,8 +9,9 @@ import hashlib
 import hmac
 import os
 import re
+import secrets
 
-app = FastAPI(title="Sara Shield v3 — Tecnologia Soberana")
+app = FastAPI(title="Sara Shield v4 — Tecnologia Soberana")
 
 # WHITELIST: só o Brasil Soberano passa
 ALLOWED_ORIGINS = {
@@ -25,6 +27,11 @@ RATE_WINDOW = 60
 requests_log = defaultdict(list)
 
 SARA_SECRET = os.environ.get("SARA_SECRET", "troque-isso")
+
+# Proof-of-work: dificuldade (número de zeros à esquerda no hash)
+POW_DIFFICULTY = int(os.environ.get("SARA_POW_DIFFICULTY", "4"))
+POW_CHALLENGES = {}  # ip -> (challenge, timestamp)
+POW_TTL = 300  # 5 minutos pra resolver
 
 # Assinaturas de IAs falsas / clones / bots conhecidos
 FAKE_AI_PATTERNS = [
@@ -58,20 +65,25 @@ FAKE_AI_HEADER_KEYS = {
 
 def is_fake_ai(request: Request) -> bool:
     ua = request.headers.get("user-agent", "")
-    # User-agent vazio ou batendo em padrão de IA falsa
     if not ua or any(p.search(ua) for p in FAKE_AI_PATTERNS):
         return True
-    # Headers típicos de API de IA falsa
     for key in FAKE_AI_HEADER_KEYS:
         if key in request.headers:
-            # autorização só é aceita se vier com a assinatura HMAC válida
             if key != "authorization":
                 return True
-    # Ausência de Accept ou Accept estranho
     accept = request.headers.get("accept", "")
     if accept and "application/json" not in accept and "*/*" not in accept:
         return True
     return False
+
+
+def pow_hash(challenge: str, nonce: str) -> str:
+    return hashlib.sha256(f"{challenge}:{nonce}".encode()).hexdigest()
+
+
+def pow_valid(challenge: str, nonce: str, difficulty: int) -> bool:
+    target = "0" * difficulty
+    return pow_hash(challenge, nonce).startswith(target)
 
 
 @app.middleware("http")
@@ -109,7 +121,34 @@ async def soberania_total(request: Request, call_next):
         return JSONResponse(status_code=429, content={"erro": "Rate limit. IP banido."})
     requests_log[client_ip].append(now)
 
-    # 4. Assinatura HMAC obrigatória em rotas /sara
+    # 4. Proof-of-work: exige solução válida nas rotas /sara
+    if request.url.path.startswith("/sara"):
+        pow_nonce = request.headers.get("X-Sara-Pow")
+        challenge_entry = POW_CHALLENGES.get(client_ip)
+        if not challenge_entry or now - challenge_entry[1] > POW_TTL:
+            # emite desafio novo
+            challenge = secrets.token_hex(16)
+            POW_CHALLENGES[client_ip] = (challenge, now)
+            return JSONResponse(
+                status_code=428,
+                content={
+                    "erro": "Proof-of-work exigido",
+                    "desafio": challenge,
+                    "dificuldade": POW_DIFFICULTY,
+                    "algoritmo": "sha256(desafio:nonce) com zeros à esquerda",
+                },
+            )
+        challenge, _ = challenge_entry
+        if not pow_nonce or not pow_valid(challenge, pow_nonce, POW_DIFFICULTY):
+            BLOCKED_IPS.add(client_ip)
+            return JSONResponse(
+                status_code=401,
+                content={"erro": "Proof-of-work inválido. Banido."}
+            )
+        # resolveu — limpa o desafio
+        del POW_CHALLENGES[client_ip]
+
+    # 5. Assinatura HMAC obrigatória em rotas /sara
     if request.url.path.startswith("/sara"):
         signature = request.headers.get("X-Sara-Signature")
         body = await request.body()
@@ -134,11 +173,13 @@ async def bloquear_ip(request: Request):
 @app.get("/sara/status")
 async def status():
     return {
-        "modo": "whitelist Brasil Soberano + antifake v3",
+        "modo": "whitelist Brasil Soberano + antifake v4 + proof-of-work",
         "bloqueados": len(BLOCKED_IPS),
         "ips_bloqueados": list(BLOCKED_IPS),
         "origens_permitidas": list(ALLOWED_ORIGINS),
         "padroes_ia_falsa": len(FAKE_AI_PATTERNS),
+        "pow_dificuldade": POW_DIFFICULTY,
+        "desafios_ativos": len(POW_CHALLENGES),
     }
 
 
