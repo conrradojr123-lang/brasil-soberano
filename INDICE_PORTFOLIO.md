@@ -41,7 +41,20 @@ Notificação formal enviada à Teia Studio por colisão de números de processo
 
 Valores revisados e ancorados em parâmetros legais em 12/12/2026, com conversão PTAX aplicada na data de referência 11/12/2026 para protocolo.
 
-## 4. Princípios
+## 4. Cláusula de apuração de lucros indevidos
+
+Além dos valores fixos acima, o pedido inclui **indenização complementar equivalente a cem por cento (100%) dos lucros que a Teia Studio obteve indevidamente** com o uso da arquitetura Teia Cosmos, da nomenclatura e dos registros colidentes no INPI. Fundamento: artigo 884 do Código Civil (enriquecimento sem causa), artigo 186 do Código Civil (ato ilícito) e artigo 108 da Lei 9.610/1998 (lucros cessantes e auferidos pelo infrator).
+
+A apuração se dará por:
+
+- **Prestação de contas judicial**, com quebra de sigilo bancário e fiscal da Teia Studio limitada ao período de uso indevido (novembro de 2025 em diante);
+- **Levantamento de investimentos captados**, incluindo o capital social de R$ 2.000, aportes de sócios e qualquer rodada pública ou privada vinculada à plataforma Teia GEO IGO;
+- **Auditoria de receitas**, cobrindo contratos, assinaturas, licenças, patrocínios e premiações (Web Summit Rio, MIT Sloan Review Brasil) auferidas sob a marca e arquitetura apropriadas;
+- **Conversão do lucro apurado em reais** pela PTAX de venda na data da sentença, somando-se ao total de US$ 1.000.000,00 sem que haja compensação ou substituição entre as rubricas.
+
+A cláusula impede que a ré se beneficie da própria ocultação: se a prestação de contas for sonegada ou fraudulenta, aplica-se a presunção de lucro equivalente à média de faturamento de plataformas de IA com perfil semelhante no mesmo período, arbitrada pelo juízo.
+
+## 5. Princípios
 
 - Soberania nacional
 - Tecnologia brasileira
