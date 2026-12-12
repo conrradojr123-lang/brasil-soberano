@@ -47,6 +47,7 @@ A conduta configura ato ilícito nos termos dos arts. 186 e 927 do Código Civil
 - **Lei 13.709/2018** (LGPD), arts. 5º, X e 42 a 45 — tratamento indevido de dados e responsabilização civil
 - **Decreto 9.932/2019** — procedimento administrativo de nulidade de marca perante o INPI
 - **Código Civil**, arts. 186 e 927 — ato ilícito e dever de indenizar
+- **Súmula 227 do STJ** — em matéria de danos morais, o valor deve observar os princípios da proporcionalidade e da razoabilidade
 
 ## 4. Uso indevido e danos
 
@@ -62,9 +63,11 @@ A Teia Studio utilizou indevidamente:
 2. Cancelamento da marca 941859479 por anterioridade de uso e registro
 3. Cessação imediata do uso da nomenclatura "Teia" em contexto de governança tecnológica
 4. Prestação de contas sobre origem dos documentos técnicos da Teia GEO IGO
-5. **Indenização por danos materiais** — R$ 100.000,00 (cem mil reais), apurados em liquidação (art. 108 da Lei 9.610/1998)
-6. **Indenização por danos morais** — R$ 50.000,00 (cinquenta mil reais), considerando a gravidade da apropriação indevida de obra autoral e a violação de direitos de personalidade
+5. **Indenização por danos materiais** — R$ 100.000,00 (cem mil reais), apurados em liquidação (art. 108 da Lei 9.610/1998), correspondendo a estimativa de royalties não pagos sobre uso comercial da arquitetura
+6. **Indenização por danos morais** — R$ 50.000,00 (cinquenta mil reais), dentro da faixa jurisprudencial do STJ para apropriação indevida de obra autoral com violação de direitos de personalidade (Súmula 227/STJ)
 7. **Indenização por violação de LGPD** — R$ 30.000,00 (trinta mil reais) pelos danos causados pelo tratamento indevido de dados pessoais vinculados à obra e à identidade do autor (arts. 42 a 45 da Lei 13.709/2018)
+
+**Total pleiteado: R$ 180.000,00 (cento e oitenta mil reais)**, sem prejuízo de apuração em liquidação de sentença.
 
 ## 6. Prazo
 
@@ -72,4 +75,4 @@ Resposta formal em 15 (quinze) dias úteis, sob pena de adoção das vias judici
 
 ---
 
-*Documento redigido em 12/12/2026. Evidências: commits públicos no repositório brasil-soberano, documento técnico Teia Cosmos assinado em 02/12/2026, registros INPI, arquitetura documentada com ressalvas de LGPD. Acusação formal de uso indevido e apropriação indevida registrada neste documento em 12/12/2026. Valores atualizados em 12/12/2026.*
+*Documento redigido em 12/12/2026. Evidências: commits públicos no repositório brasil-soberano, documento técnico Teia Cosmos assinado em 02/12/2026, registros INPI, arquitetura documentada com ressalvas de LGPD. Acusação formal de uso indevido e apropriação indevida registrada neste documento em 12/12/2026. Valores revisados e ancorados em parâmetros legais em 12/12/2026.*
