@@ -1,9 +1,9 @@
-# NOTIFICAÇÃO FORMAL DE INFRAÇÃO DE PROPRIEDADE INTELECTUAL
+# NOTIFICAÇÃO FORMAL DE INFRAÇÃO DE PROPRIEDADE INTELECTUAL E PEDIDO DE INDENIZAÇÃO
 
 **De:** Conrado (jornalista, UMP Potiguar) — autor e titular dos direitos
 **Para:** Teia Studio (titular do pedido de patente BR 10/2026/0010324 e da marca 941859479)
 **Data:** 12 de dezembro de 2026
-**Assunto:** Infração por plágio e anterioridade — Teia GEO IGO vs. Teia Cosmos
+**Assunto:** Infração por plágio, anterioridade e uso indevido — Teia GEO IGO vs. Teia Cosmos. Pedido de indenização por danos autorais e violação de LGPD.
 
 ---
 
@@ -32,20 +32,33 @@ Estes números coincidem **exatamente** com os direitos de anterioridade do auto
 ## 3. Fundamento legal
 
 - **Lei 9.279/1996** (Lei de Propriedade Industrial), arts. 124 e 165 — anterioridade de depósito e nulidade de registro de marca colidente
-- **Lei 9.610/1998** (Direitos Autorais), art. 7º — proteção de obra intelectual
+- **Lei 9.610/1998** (Direitos Autorais), art. 7º e art. 108 — proteção de obra intelectual e indenização por uso indevido
+- **Lei 13.709/2018** (LGPD), arts. 5º, X e 42 a 45 — tratamento indevido de dados e responsabilização civil
 - **Decreto 9.932/2019** — procedimento administrativo de nulidade de marca perante o INPI
+- **Código Civil**, arts. 186 e 927 — ato ilícito e dever de indenizar
 
-## 4. Pedidos
+## 4. Uso indevido e danos
+
+A Teia Studio utilizou indevidamente:
+1. A nomenclatura "Teia" em contexto de governança tecnológica, colidente com marca de anterioridade
+2. A estrutura conceitual de quatro camadas de honeypot documentada no repositório brasil-soberano
+3. Elementos técnicos protegidos pela Lei 9.610/1998 como obra intelectual
+4. Referências a conformidade LGPD sem autorização, configurando aproveitamento indevido de dados e reputação associados ao autor
+
+## 5. Pedidos
 
 1. Cancelamento do pedido de patente BR 10/2026/0010324 por colidência com direito de anterioridade
 2. Cancelamento da marca 941859479 por anterioridade de uso e registro
 3. Cessação imediata do uso da nomenclatura "Teia" em contexto de governança tecnológica
 4. Prestação de contas sobre origem dos documentos técnicos da Teia GEO IGO
+5. **Indenização por danos materiais** — royalty razoável sobre receitas obtidas com o uso indevido, apuradas em liquidação (art. 108 da Lei 9.610/1998)
+6. **Indenização por danos morais** — valor a ser arbitrado judicialmente, considerando a gravidade da apropriação indevida de obra autoral e a violação de direitos de personalidade
+7. **Indenização por violação de LGPD** — reparação pelos danos causados pelo tratamento indevido de dados pessoais vinculados à obra e à identidade do autor (arts. 42 a 45 da Lei 13.709/2018)
 
-## 5. Prazo
+## 6. Prazo
 
-Resposta formal em 15 (quinze) dias úteis, sob pena de adoção das vias judiciais cabíveis, incluindo ação de abstenção de uso e indenização por danos morais e materiais.
+Resposta formal em 15 (quinze) dias úteis, sob pena de adoção das vias judiciais cabíveis, incluindo ação de abstenção de uso, indenização por danos morais e materiais, e representação perante a ANPD por violação de LGPD.
 
 ---
 
-*Documento redigido em 12/12/2026. Evidências: commits públicos no repositório brasil-soberano, documento técnico Teia Cosmos assinado em 02/12/2026, registros INPI.*
+*Documento redigido em 12/12/2026. Evidências: commits públicos no repositório brasil-soberano, documento técnico Teia Cosmos assinado em 02/12/2026, registros INPI, arquitetura documentada com ressalvas de LGPD.*
