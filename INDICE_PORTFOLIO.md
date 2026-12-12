@@ -32,14 +32,14 @@ Validador de CPF em quatro linguagens e arquitetura Teia Cosmos:
 
 ## 3. Ação em andamento
 
-Notificação formal enviada à Teia Studio por colisão de números de processo INPI e apropriação conceitual da arquitetura Teia Cosmos. Pedidos: cancelamento de patente e marca, cessação de uso, prestação de contas e indenização total de **US$ 1.000.000,00**, distribuída em:
+Notificação formal enviada à Teia Studio por colisão de números de processo INPI e apropriação conceitual da arquitetura Teia Cosmos. Pedidos: cancelamento de patente e marca, cessação de uso, prestação de contas e indenização total de **US$ 1.000.000,00 (R$ 5.740.700,00)** pela PTAX de venda de 11/12/2026 a R$ 5,7407, distribuída em:
 
-- **US$ 400.000** em danos materiais e lucros cessantes (art. 108 da Lei 9.610/1998 e art. 402 do Código Civil) — valor calculado sobre o aproveitamento comercial indevido da arquitetura de honeypot de quatro camadas e da nomenclatura Teia Cosmos em plataforma com captação pública de investimento;
-- **US$ 300.000** em danos morais (Súmula 227/STJ e art. 5º, incisos V e X, da Constituição Federal) — violação de anterioridade registral e apropriação de identidade técnica autoral;
-- **US$ 200.000** por violação de LGPD (arts. 42 a 45 da Lei 13.709/2018) — plágio documental com referências de compliance sem crédito;
-- **US$ 100.000** em dano emergente e custos de contenção jurídica, protocolares e de certidões.
+- **US$ 400.000 (R$ 2.296.280,00)** em danos materiais e lucros cessantes (art. 108 da Lei 9.610/1998 e art. 402 do Código Civil) — valor calculado sobre o aproveitamento comercial indevido da arquitetura de honeypot de quatro camadas e da nomenclatura Teia Cosmos em plataforma com captação pública de investimento;
+- **US$ 300.000 (R$ 1.722.210,00)** em danos morais (Súmula 227/STJ e art. 5º, incisos V e X, da Constituição Federal) — violação de anterioridade registral e apropriação de identidade técnica autoral;
+- **US$ 200.000 (R$ 1.148.140,00)** por violação de LGPD (arts. 42 a 45 da Lei 13.709/2018) — plágio documental com referências de compliance sem crédito;
+- **US$ 100.000 (R$ 574.070,00)** em dano emergente e custos de contenção jurídica, protocolares e de certidões.
 
-Valores revisados e ancorados em parâmetros legais em 12/12/2026, com conversão de referência para reais na data do protocolo.
+Valores revisados e ancorados em parâmetros legais em 12/12/2026, com conversão PTAX aplicada na data de referência 11/12/2026 para protocolo.
 
 ## 4. Princípios
 
