@@ -32,7 +32,14 @@ Validador de CPF em quatro linguagens e arquitetura Teia Cosmos:
 
 ## 3. Ação em andamento
 
-Notificação formal enviada à Teia Studio por colisão de números de processo INPI e apropriação conceitual da arquitetura Teia Cosmos. Pedidos: cancelamento de patente e marca, cessação de uso, prestação de contas e indenização total de **R$ 180.000,00** (cem mil em danos materiais sob art. 108 da Lei 9.610/1998, cinquenta mil em danos morais sob Súmula 227/STJ, trinta mil por violação de LGPD arts. 42–45), com valores ancorados em parâmetros legais revisados em 12/12/2026.
+Notificação formal enviada à Teia Studio por colisão de números de processo INPI e apropriação conceitual da arquitetura Teia Cosmos. Pedidos: cancelamento de patente e marca, cessação de uso, prestação de contas e indenização total de **US$ 1.000.000,00**, distribuída em:
+
+- **US$ 400.000** em danos materiais e lucros cessantes (art. 108 da Lei 9.610/1998 e art. 402 do Código Civil) — valor calculado sobre o aproveitamento comercial indevido da arquitetura de honeypot de quatro camadas e da nomenclatura Teia Cosmos em plataforma com captação pública de investimento;
+- **US$ 300.000** em danos morais (Súmula 227/STJ e art. 5º, incisos V e X, da Constituição Federal) — violação de anterioridade registral e apropriação de identidade técnica autoral;
+- **US$ 200.000** por violação de LGPD (arts. 42 a 45 da Lei 13.709/2018) — plágio documental com referências de compliance sem crédito;
+- **US$ 100.000** em dano emergente e custos de contenção jurídica, protocolares e de certidões.
+
+Valores revisados e ancorados em parâmetros legais em 12/12/2026, com conversão de referência para reais na data do protocolo.
 
 ## 4. Princípios
 
