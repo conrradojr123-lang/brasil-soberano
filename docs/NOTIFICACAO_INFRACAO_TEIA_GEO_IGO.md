@@ -29,6 +29,17 @@ A plataforma **Teia GEO IGO**, operada pela Teia Studio, apresenta:
 
 Estes números coincidem **exatamente** com os direitos de anterioridade do autor, depositados em datas anteriores. A Teia GEO IGO adota nomenclatura e estrutura conceitual sobrepostas à arquitetura Teia Cosmos documentada publicamente no repositório brasil-soberano desde dezembro de 2026.
 
+## 2.1 Acusação formal de apropriação indevida
+
+O autor acusa formalmente a Teia Studio de:
+
+1. **Uso indevido** — utilização sem autorização de nomenclatura, estrutura conceitual e elementos técnicos da obra Teia Cosmos, protegida pela Lei 9.610/1998 como obra intelectual de autoria comprovada por commits públicos com data anterior
+2. **Apropriação indevida de tecnologia** — reprodução da arquitetura de honeypot em quatro camadas (atração, isolamento, observação, destruição) documentada no repositório brasil-soberano em 02/12/2026, com anterioridade de depósito de patente em janeiro de 2026
+3. **Plágio documental** — aproveitamento de referências a conformidade LGPD e estrutura de governança tecnológica associadas à obra e à identidade do autor, sem crédito, sem licença e sem autorização
+4. **Violação de anterioridade** — registro de pedido de patente e marca com números que colidem com direitos depositados em data anterior pelo titular legítimo
+
+A conduta configura ato ilícito nos termos dos arts. 186 e 927 do Código Civil, com responsabilidade civil objetiva e subjetiva, independentemente de prova de culpa, dada a natureza de violação de direito autoral e de propriedade industrial.
+
 ## 3. Fundamento legal
 
 - **Lei 9.279/1996** (Lei de Propriedade Industrial), arts. 124 e 165 — anterioridade de depósito e nulidade de registro de marca colidente
@@ -61,4 +72,4 @@ Resposta formal em 15 (quinze) dias úteis, sob pena de adoção das vias judici
 
 ---
 
-*Documento redigido em 12/12/2026. Evidências: commits públicos no repositório brasil-soberano, documento técnico Teia Cosmos assinado em 02/12/2026, registros INPI, arquitetura documentada com ressalvas de LGPD.*
+*Documento redigido em 12/12/2026. Evidências: commits públicos no repositório brasil-soberano, documento técnico Teia Cosmos assinado em 02/12/2026, registros INPI, arquitetura documentada com ressalvas de LGPD. Acusação formal de uso indevido e apropriação indevida registrada neste documento em 12/12/2026.*
