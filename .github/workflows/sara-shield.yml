@@ -24,18 +24,18 @@ jobs:
       - name: Instalar dependências
         run: |
           pip install --upgrade pip
-          pip install requests
+          pip install requests fastapi uvicorn
 
       - name: Executar Sara Shield v5.1
         env:
-          SARA_SECRET: ${{ secrets.SARA_SECRET || 'teste-ci-nao-producao' }}
-          SARA_ACCESS_CODES: ${{ secrets.SARA_ACCESS_CODES || '000000'}}
+          SARA_SECRET: ${{ secrets.SARA_SECRET || 'teste-ci-nao-producao' }
+          SARA_ACCESS_CODES: ${{ secrets.SARA_ACCESS_CODES || '000000' }
         run: python sara_block.py
 
       - name: Relatório de status
         if: always()
         run: |
           echo "## Sara Shield v5.1 — relatório" >> $GITHUB_STEP_SUMMARY
-          echo "Executado em: $(date -u)" >> $GITHUB_STEP_SUMMARY
-          echo "Branch: ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
-          echo "Commit: ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+          echo "Executado em: $(date -u)" >> $GIT_STEP_SUMMARY
+          echo "Branch: ${{ github.ref_name }} >> $GIT_STEP_SUMMARY
+          echo "Commit: ${{ github.sha }} >> $GIT_STEP_SUMMARY
