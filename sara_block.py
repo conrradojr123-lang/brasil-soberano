@@ -1,7 +1,6 @@
-"""Sara Shield v5 — Códigos binários + bloqueio total.
-Trava de acesso: A.00B.00C.00B.00 (binário). Qualquer tentativa sem o código é banida.
-Só o projeto Brasil Soberano tem acesso. IAs falsas, bots e clones são banidos.
-Códigos NÃO são expostos em endpoints públicos."""
+"""Sara Shield v5.1 — Códigos binários + bloqueio total.
+Trava de acesso via variável de ambiente. Códigos NÃO são expostos em endpoints públicos.
+Sem Brasil Soberano, sem acesso. Tecnologia soberana."""
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from collections import defaultdict
@@ -12,12 +11,11 @@ import os
 import re
 import secrets
 
-app = FastAPI(title="Sara Shield v5 — Tecnologia Soberana")
+app = FastAPI(title="Sara Shield v5.1 — Tecnologia Soberana")
 
-# CÓDIGOS BINÁRIOS DE ACESSO — trava mestra (nunca expostos via API)
-ACCESS_CODES = {
-    "A.00B.00C.00B.00",  # código mestre Brasil Soberano
-}
+# CÓDIGOS BINÁRIOS — vêm de variável de ambiente, NUNCA hardcoded
+_codes_raw = os.environ.get("SARA_ACCESS_CODES", "")
+ACCESS_CODES = set(c.strip() for c in _codes_raw.split(",") if c.strip())
 
 # WHITELIST: só o Brasil Soberano passa
 ALLOWED_ORIGINS = {
@@ -32,7 +30,9 @@ RATE_LIMIT = 5
 RATE_WINDOW = 60
 requests_log = defaultdict(list)
 
-SARA_SECRET = os.environ.get("SARA_SECRET", "troque-isso")
+SARA_SECRET = os.environ.get("SARA_SECRET")
+if not SARA_SECRET or SARA_SECRET == "troque-isso":
+    raise RuntimeError("SARA_SECRET deve ser definida com valor forte. Abortando.")
 
 # Proof-of-work: dificuldade (número de zeros à esquerda no hash)
 POW_DIFFICULTY = int(os.environ.get("SARA_POW_DIFFICULTY", "4"))
@@ -110,8 +110,8 @@ async def soberania_total(request: Request, call_next):
     if client_ip in BLOCKED_IPS:
         return JSONResponse(status_code=403, content={"erro": "Acesso negado. Tecnologia soberana."})
 
-    # 2. CÓDIGO BINÁRIO OBRIGATÓRIO — trava mestra (não exposto via API)
-    if access_code not in ACCESS_CODES:
+    # 2. CÓDIGO BINÁRIO OBRIGATÓRIO — trava mestra (vem do ambiente)
+    if not ACCESS_CODES or access_code not in ACCESS_CODES:
         BLOCKED_IPS.add(client_ip)
         return JSONResponse(
             status_code=403,
@@ -168,7 +168,10 @@ async def soberania_total(request: Request, call_next):
         expected = hmac.new(SARA_SECRET.encode(), body, hashlib.sha256).hexdigest()
         if not signature or not hmac.compare_digest(signature, expected):
             BLOCKED_IPS.add(client_ip)
-            return JSONResponse(status_code=401, content={"erro": "Assinatura inválida. Banido."})
+            return JSONResponse(
+                status_code=401,
+                content={"erro": "Assinatura inválida. Banido."}
+            )
 
     return await call_next(request)
 
@@ -186,7 +189,7 @@ async def bloquear_ip(request: Request):
 @app.get("/sara/status")
 async def status():
     return {
-        "modo": "códigos binários ocultos + whitelist Brasil Soberano + antifake v5 + proof-of-work",
+        "modo": "códigos via ambiente + whitelist Brasil Soberano + antifake v5.1 + proof-of-work",
         "bloqueados": len(BLOCKED_IPS),
         "origens_permitidas": list(ALLOWED_ORIGINS),
         "padroes_ia_falsa": len(FAKE_AI_PATTERNS),
@@ -194,10 +197,11 @@ async def status():
         "desafios_ativos": len(POW_CHALLENGES),
         "hmac_ativo": True,
         "codigos_expostos": False,
+        "secret_configurado": bool(SARA_SECRET and SARA_SECRET != "troque-isso"),
     }
 
 
 @app.post("/sara")
 async def sara_endpoint(request: Request):
     data = await request.json()
-    return {"resposta": "Sara respondeu", "input": data, "soberania": "Brasil Soberano", "versao": "v5"}
+    return {"resposta": "Sara respondeu", "input": data, "soberania": "Brasil Soberano", "versao": "v5.1"}
