@@ -30,12 +30,15 @@ jobs:
         env:
           SARA_SECRET: ${{ secrets.SARA_SECRET || 'teste-ci-nao-producao' }
           SARA_ACCESS_CODES: ${{ secrets.SARA_ACCESS_CODES || '000000' }
-        run: python sara_block.py
+        run: |
+          export SARA_SECRET="${SARA_SECRET:-teste-ci-nao-producao}"
+          export SARA_ACCESS_CODES="${SARA_ACCESS_CODES:-000000}"
+          python sara_block.py
 
       - name: Relatório de status
         if: always()
         run: |
-          echo "## Sara Shield v5.1 — relatório" >> $GITHUB_STEP_SUMMARY
+          echo "## Sara Shield v5.1 — relatório" >> $GIT_STEP_SUMMARY
           echo "Executado em: $(date -u)" >> $GIT_STEP_SUMMARY
           echo "Branch: ${{ github.ref_name }} >> $GIT_STEP_SUMMARY
           echo "Commit: ${{ github.sha }} >> $GIT_STEP_SUMMARY
