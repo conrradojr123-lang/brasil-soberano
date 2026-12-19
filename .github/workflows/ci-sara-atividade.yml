@@ -26,6 +26,8 @@ jobs:
 
       - name: Start Sara Shield server
         run: |
+          export SARA_SECRET="${SARA_SECRET:-teste-ci-nao-producao}"
+          export SARA_ACCESS_CODES="${SARA_ACCESS_CODES:-000000}"
           python sara_block.py &
           sleep 5
           curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5000/sara/status || echo 'server check'
@@ -54,7 +56,6 @@ print(f'avg_ms: {statistics.mean(latencies):.2f}')
 print(f'p95_ms: {sorted(latencies)[int(0.95*len(latencies))]:.2f}')
 print(f'max_ms: {max(latencies):.2f}')
 
-# deque must hold at most 50 events
 r = requests.get('http://127.0.0.1:5000/sara/status', timeout=5)
 print('status_ok:', r.status_code)
 EOF
