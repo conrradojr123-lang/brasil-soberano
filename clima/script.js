@@ -21,6 +21,13 @@ const t={
 99:'Trovoada severa, fique em casa.'
 };return t[code]||'Condição não catalogada.';
 }
+let alertaAtivo=false;
+function alertaSonoro(code){
+if(code>65&&!alertaAtivo){
+alertaAtivo=true;
+try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();const g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='sawtooth';o.frequency.value=180;g.gain.setValueAtTime(0.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+1.2);o.start();o.stop(ctx.currentTime+1.2);}catch(e){}}
+else if(code<=65){alertaAtivo=false;}
+}
 async function fetchWeather(){
 try{
 const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m,weather_code&timezone=America%2FFortaleza`);
@@ -32,6 +39,7 @@ document.getElementById('wind').textContent=Math.round(c.wind_speed_10m)+' km/h'
 document.getElementById('rain').textContent=c.precipitation>0?c.precipitation+' mm':'Sem chuva';
 document.getElementById('desc').textContent=descricaoEditorial(c.weather_code);
 document.getElementById('updated').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+alertaSonoro(c.weather_code);
 }catch(e){document.getElementById('rain').textContent='Erro na API';}
 }
 fetchWeather();setInterval(fetchWeather,300000);
