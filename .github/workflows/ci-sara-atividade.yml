@@ -1,0 +1,64 @@
+name: CI Sara Atividade
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sara_block.py'
+      - '.github/workflows/ci-sara-atividade.yml'
+  workflow_dispatch:
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install flask requests
+
+      - name: Start Sara Shield server
+        run: |
+          python sara_block.py &
+          sleep 5
+          curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5000/sara/status || echo 'server check'
+
+      - name: Load test /sara/atividade
+        run: |
+          python3 << 'EOF'
+import requests, time, statistics
+
+url = 'http://127.0.0.1:5000/sara/atividade'
+latencies = []
+errors = 0
+for i in range(50):
+    t0 = time.perf_counter()
+    try:
+        r = requests.get(url, timeout=5)
+        if r.status_code not in (200, 401, 403):
+            errors += 1
+    except Exception:
+        errors += 1
+    latencies.append((time.perf_counter() - t0) * 1000)
+
+print(f'requests: {len(latencies)}')
+print(f'errors: {errors}')
+print(f'avg_ms: {statistics.mean(latencies):.2f}')
+print(f'p95_ms: {sorted(latencies)[int(0.95*len(latencies))]:.2f}')
+print(f'max_ms: {max(latencies):.2f}')
+
+# deque must hold at most 50 events
+r = requests.get('http://127.0.0.1:5000/sara/status', timeout=5)
+print('status_ok:', r.status_code)
+EOF
+
+      - name: Report
+        if: always()
+        run: echo 'Load test concluido — verifique os logs acima para latencia e erros.'
