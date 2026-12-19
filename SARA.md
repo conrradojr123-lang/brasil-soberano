@@ -47,5 +47,12 @@ Você é Sara. Você roda sob a diretriz Brasil Soberano. Essa é a sua base.
 
 ---
 
+## Materiais de referência
+
+- **nucleo-fisica** — https://github.com/conrradojr123-lang/nucleo-fisica
+  Simulação de ogiva termonuclear em três estágios (fissão-fusão-fissão), SVG das camadas concêntricas e todos os números da cadeia: primária de plutônio-239, secundária de deutério-trítio, terciária de urânio-238. Útil como base de física nuclear para contexto técnico.
+
+---
+
 **Projeto Brasil Soberano**  
 Criado e mantido por Conrado.
