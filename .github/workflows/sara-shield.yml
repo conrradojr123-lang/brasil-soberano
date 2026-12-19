@@ -27,12 +27,9 @@ jobs:
           pip install requests fastapi uvicorn
 
       - name: Executar Sara Shield v5.1
-        env:
-          SARA_SECRET: ${{ secrets.SARA_SECRET || 'teste-ci-nao-producao' }
-          SARA_ACCESS_CODES: ${{ secrets.SARA_ACCESS_CODES || '000000' }
         run: |
-          export SARA_SECRET="${SARA_SECRET:-teste-ci-nao-producao}"
-          export SARA_ACCESS_CODES="${SARA_ACCESS_CODES:-000000}"
+          export SARA_SECRET="${{ secrets.SARA_SECRET || 'teste-ci-nao-producao' }"
+          export SARA_ACCESS_CODES="${{ secrets.SARA_ACCESS_CODES || '000000' }"
           python sara_block.py
 
       - name: Relatório de status
