@@ -1,67 +1,88 @@
 #!/usr/bin/env python3
-"""Webhook de alerta para o Sara Shield — integra o log forense do morse_detection."""
+"""Camada de alerta: pluga o log forense do morse_detection num webhook.
 
-import json
+Lê forense_log.jsonl, e pra cada entrada nova dispara um POST JSON
+pro endpoint configurado (Sara Shield, e-mail gateway, Discord, etc).
+Sem tocar em sistema de terceiros — só notifica.
+"""
+
 import hashlib
 import hmac
+import json
+import os
+import sys
 import time
 import urllib.request
 from pathlib import Path
 
-LOG_FILE = Path("forense_log.jsonl")
-WEBHOOK_URL = "http://localhost:8787/sara/alerta"  # endpoint do Sara Shield
-SECRET = b"TEIA_COSMOS_AUTORIZADO"
+LOG_FILE = Path(__file__).parent / "forense_log.jsonl"
+STATE_FILE = Path(__file__).parent / ".webhook_state"
+
+WEBHOOK_URL = os.environ.get("SARA_SHIELD_WEBHOOK", "")
+WEBHOOK_SECRET = os.environ.get("SARA_SHIELD_SECRET", "TEIA_COSMOS_AUTORIZADO")
 
 
-def assinar(payload: bytes) -> str:
-    return hmac.new(SECRET, payload, hashlib.sha256).hexdigest()
+def _assinatura(payload: bytes) -> str:
+    return hmac.new(
+        WEBHOOK_SECRET.encode(), payload, hashlib.sha256
+    ).hexdigest()
 
 
-def enviar_alerta(evento: dict) -> bool:
-    corpo = json.dumps(evento, ensure_ascii=False).encode("utf-8")
+def _carregar_estado() -> set:
+    if STATE_FILE.exists():
+        return set(STATE_FILE.read_text().splitlines())
+    return set()
+
+
+def _salvar_estado(processados: set):
+    STATE_FILE.write_text("\n".join(sorted(processados)))
+
+
+def _disparar(entrada: dict) -> bool:
+    if not WEBHOOK_URL:
+        print("[webhook] SARA_SHIELD_WEBHOOK nao definido, so logando.")
+        return False
+    payload = json.dumps(entrada, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(
         WEBHOOK_URL,
-        data=corpo,
+        data=payload,
         headers={
             "Content-Type": "application/json",
-            "X-Sara-Signature": assinar(corpo),
-            "X-Sara-Timestamp": str(int(time.time())),
+            "X-Teia-Signature": _assinatura(payload),
+            "User-Agent": "morse-webhook/1.0",
         },
         method="POST",
     )
     try:
         with urllib.request.urlopen(req, timeout=10) as resp:
-            return resp.status == 200
+            return 200 <= resp.status < 300
     except Exception as e:
-        print(f"[webhook] falha ao enviar: {e}")
+        print(f"[webhook] falha: {e}")
         return False
 
 
-def processar_log():
+def processar():
     if not LOG_FILE.exists():
-        print("[webhook] nenhum log forense encontrado")
+        print("[webhook] forense_log.jsonl ainda nao existe.")
         return
-    enviados = 0
-    for linha in LOG_FILE.read_text(encoding="utf-8").splitlines():
-        if not linha.strip():
+    processados = _carregar_estado()
+    novas = 0
+    for linha in LOG_FILE.read_text().splitlines():
+        linha = linha.strip()
+        if not linha or linha in processados:
             continue
-        evento = json.loads(linha)
-        if evento.get("alerta_enviado"):
+        try:
+            entrada = json.loads(linha)
+        except json.JSONDecodeError:
             continue
-        if enviar_alerta(evento):
-            evento["alerta_enviado"] = True
-            evento["alerta_ts"] = int(time.time())
-            enviados += 1
-    # reescreve o log marcando os enviados
-    linhas = LOG_FILE.read_text(encoding="utf-8").splitlines()
-    novas = []
-    for linha in linhas:
-        if linha.strip():
-            ev = json.loads(linha)
-            novas.append(json.dumps(ev, ensure_ascii=False))
-    LOG_FILE.write_text("\n".join(novas) + "\n", encoding="utf-8")
-    print(f"[webhook] {enviados} alerta(s) enviados pro Sara Shield")
+        ok = _disparar(entrada)
+        processados.add(linha)
+        novas += 1
+        status = "ok" if ok else "pendente"
+        print(f"[webhook] tentativa {entrada.get('ts', '?')} -> {status}")
+    _salvar_estado(processados)
+    print(f"[webhook] {novas} entradas novas processadas.")
 
 
 if __name__ == "__main__":
-    processar_log()
+    processar()
