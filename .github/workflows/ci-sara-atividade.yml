@@ -25,14 +25,18 @@ jobs:
           pip install flask requests
 
       - name: Start Sara Shield server
+        env:
+          SARA_SECRET: teste-ci-nao-producao
+          SARA_ACCESS_CODES: '000000'
+          SARA_ALLOWED_IPS: '127.0.0.1'
         run: |
-          export SARA_SECRET="${SARA_SECRET:-teste-ci-nao-producao}"
-          export SARA_ACCESS_CODES="${SARA_ACCESS_CODES:-000000}"
           python sara_block.py &
-          sleep 5
+          sleep 8
           curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5000/sara/status || echo 'server check'
 
       - name: Load test /sara/atividade
+        env:
+          SARA_SECRET: teste-ci-nao-producao
         run: |
           python3 << 'EOF'
 import requests, time, statistics
@@ -43,7 +47,7 @@ errors = 0
 for i in range(50):
     t0 = time.perf_counter()
     try:
-        r = requests.get(url, timeout=5)
+        r = requests.get(url, timeout=5, headers={'User-Agent': 'sara-ci-test/1.0'})
         if r.status_code not in (200, 401, 403):
             errors += 1
     except Exception:
@@ -56,7 +60,7 @@ print(f'avg_ms: {statistics.mean(latencies):.2f}')
 print(f'p95_ms: {sorted(latencies)[int(0.95*len(latencies))]:.2f}')
 print(f'max_ms: {max(latencies):.2f}')
 
-r = requests.get('http://127.0.0.1:5000/sara/status', timeout=5)
+r = requests.get('http://127.0.0.1:5000/sara/status', timeout=5, headers={'User-Agent': 'sara-ci-test/1.0'})
 print('status_ok:', r.status_code)
 EOF
 
