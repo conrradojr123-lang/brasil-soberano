@@ -1,0 +1,14 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0c;color:#e8e6e1;font-family:'Segoe UI',system-ui,sans-serif;overflow:hidden;height:100vh}
+#map{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,#1a1a2e 0%,#0a0a0c 70%);animation:pulse 8s ease-in-out infinite}
+@keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.15)}}
+#map::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.02) 2px,rgba(255,255,255,.02) 4px);pointer-events:none}
+#panel{position:absolute;top:24px;right:24px;background:rgba(10,10,12,.85);backdrop-filter:blur(12px);border:1px solid rgba(232,230,225,.12);border-radius:12px;padding:20px;min-width:220px;box-shadow:0 8px 32px rgba(0,0,0,.6)}
+h1{font-size:13px;letter-spacing:.3em;color:#c9a227;margin-bottom:16px;font-weight:600}
+.metric{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(232,230,225,.06)}
+.metric:last-child{border-bottom:none}
+.label{font-size:11px;color:#8a8780;text-transform:uppercase;letter-spacing:.15em}
+.value{font-size:15px;font-weight:500;color:#e8e6e1;font-variant-numeric:tabular-nums}
+#temp{color:#ff6b4a;font-size:22px}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#ff6b4a;box-shadow:0 0 20px #ff6b4a;animation:blink 2s infinite;left:30%;top:40%}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
