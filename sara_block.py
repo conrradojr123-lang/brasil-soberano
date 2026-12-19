@@ -3,7 +3,7 @@ Trava de acesso via variável de ambiente. Códigos NÃO são expostos em endpoi
 Sem Brasil Soberano, sem acesso. Tecnologia soberana."""
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from collections import defaultdict
+from collections import defaultdict, deque
 import time
 import hashlib
 import hmac
@@ -29,6 +29,9 @@ BLOCKED_IPS = set()
 RATE_LIMIT = 5
 RATE_WINDOW = 60
 requests_log = defaultdict(list)
+
+# ACTIVITY LOG — últimos 50 eventos autenticados, IPs mascarados
+ACTIVITY_LOG = deque(maxlen=50)
 
 SARA_SECRET = os.environ.get("SARA_SECRET")
 if not SARA_SECRET or SARA_SECRET == "troque-isso":
@@ -81,6 +84,13 @@ def is_fake_ai(request: Request) -> bool:
     if accept and "application/json" not in accept and "*/*" not in accept:
         return True
     return False
+
+
+def mask_ip(ip: str) -> str:
+    parts = ip.split(".")
+    if len(parts) == 4:
+        return ".".join(parts[:3]) + ".x"
+    return ip[:8] + "..."
 
 
 def pow_hash(challenge: str, nonce: str) -> str:
@@ -173,6 +183,14 @@ async def soberania_total(request: Request, call_next):
                 content={"erro": "Assinatura inválida. Banido."}
             )
 
+    # 7. Registra evento autenticado no ACTIVITY_LOG
+    ACTIVITY_LOG.appendleft({
+        "ts": now,
+        "rota": request.url.path,
+        "ip": mask_ip(client_ip),
+        "metodo": request.method,
+    })
+
     return await call_next(request)
 
 
@@ -198,6 +216,29 @@ async def status():
         "hmac_ativo": True,
         "codigos_expostos": False,
         "secret_configurado": bool(SARA_SECRET and SARA_SECRET != "troque-isso"),
+        "eventos_registrados": len(ACTIVITY_LOG),
+    }
+
+
+@app.get("/sara/atividade")
+async def atividade():
+    """Últimos 50 eventos autenticados com idade em segundos."""
+    now = time.time()
+    eventos = []
+    for ev in ACTIVITY_LOG:
+        eventos.append({
+            "rota": ev["rota"],
+            "ip_mascarado": ev["ip"],
+            "metodo": ev["metodo"],
+            "idade_segundos": round(now - ev["ts"], 1),
+        })
+    rotas = defaultdict(int)
+    for ev in ACTIVITY_LOG:
+        rotas[ev["rota"]] += 1
+    return {
+        "total_eventos": len(ACTIVITY_LOG),
+        "eventos": eventos,
+        "rotas_mais_batidas": dict(sorted(rotas.items(), key=lambda x: -x[1])[:5]),
     }
 
 
