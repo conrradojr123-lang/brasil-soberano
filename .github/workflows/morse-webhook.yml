@@ -22,12 +22,9 @@ jobs:
           python-version: '3.12'
 
       - name: Executar morse_webhook
-        env:
-          SARA_SHIELD_WEBHOOK: ${{ secrets.SARA_SHIELD_WEBHOOK || '' }
-          SARA_WEBHOOK_SECRET: ${{ secrets.SARA_WEBHOOK_SECRET || 'chave-local-teste' }
         run: |
-          export SARA_SHIELD_WEBHOOK="${SARA_SHIELD_WEBHOOK:-}"
-          export SARA_WEBHOOK_SECRET="${SARA_WEBHOOK_SECRET:-chave-local-teste}"
+          export SARA_SHIELD_WEBHOOK="${{ secrets.SARA_SHIELD_WEBHOOK || '' }"
+          export SARA_WEBHOOK_SECRET="${{ secrets.SARA_WEBHOOK_SECRET || 'chave-local-teste' }"
           if [ -f forense_log.jsonl ]; then
             python morse_webhook.py
           else
