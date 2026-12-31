@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Sara Shield — Painel</title>
+<style>
+:root{--bg:#0a0a0c;--panel:#141418;--ink:#e8e6e1;--muted:#7a7872;--accent:#c4a35a;--danger:#c0392b;--ok:#2ecc71;--line:#2a2a30}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);z-index:10}
+header .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:pulse 2s infinite}
+header .dot.live{background:var(--ok)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:16px;font-weight:600;letter-spacing:.5px}
+.sub{font-size:11px;color:var(--muted);margin-left:auto}
+main{padding:12px 16px 80px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:10px}
+.metric{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.metric:last-child{border-bottom:none}
+.metric .label{color:var(--muted);font-size:13px}
+.metric .value{font-variant-numeric:tabular-nums;font-weight:500}
+.metric .value.ok{color:var(--ok)}
+.metric .value.danger{color:var(--danger)}
+.metric .value.accent{color:var(--accent)}
+#log{font-family:'SF Mono',Menlo,monospace;font-size:11px;line-height:1.7;max-height:240px;overflow-y:auto;color:var(--muted)}
+#log .entry{padding:2px 0}
+#log .entry .ts{color:var(--muted)}
+#log .entry .sev-high{color:var(--danger)}
+#log .entry .sev-med{color:var(--accent)}
+button{background:var(--accent);color:var(--bg);border:none;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:600;width:100%;margin-top:8px;cursor:pointer}
+button:active{opacity:.8}
+.footer{position:fixed;bottom:0;left:0;right:0;padding:10px 16px;background:var(--bg);border-top:1px solid var(--line);font-size:11px;color:var(--muted);text-align:center}
+.offline{display:none;text-align:center;padding:40px 20px;color:var(--muted)}
+.offline.show{display:block}
+</style>
+</head>
+<body>
+<header>
+<div class="dot" id="statusDot"></div>
+<h1>Sara Shield</h1>
+<span class="sub" id="nodeLabel">nó offline</span>
+</header>
+<main>
+<div class="offline" id="offlineMsg">Nenhum nó Sara Shield detectado.<br>Inicie o Uvicorn no Android via Termux<br>e toque em Conectar.</div>
+<div id="dashboard" style="display:none">
+<div class="card">
+<h2>Status do Nó</h2>
+<div class="metric"><span class="label">Endpoint</span><span class="value" id="ep">—</span></div>
+<div class="metric"><span class="label">Uptime</span><span class="value accent" id="uptime">—</span></div>
+<div class="metric"><span class="label">Requisições</span><span class="value" id="reqs">—</span></div>
+<div class="metric"><span class="label">IPs banidos</span><span class="value danger" id="bans">—</span></div>
+<div class="metric"><span class="label">Último heartbeat</span><span class="value" id="hb">—</span></div>
+</div>
+<div class="card">
+<h2>Forense em Tempo Real</h2>
+<div id="log"></div>
+</div>
+<div class="card">
+<h2>Camadas Ativas</h2>
+<div class="metric"><span class="label">Detecção IA falsa</span><span class="value ok">21 padrões</span></div>
+<div class="metric"><span class="label">Código binário</span><span class="value ok">obrigatório</span></div>
+<div class="metric"><span class="label">Whitelist origem</span><span class="value ok">Brasil Soberano</span></div>
+<div class="metric"><span class="label">Rate limit</span><span class="value ok">5/min</span></div>
+<div class="metric"><span class="label">Proof-of-work</span><span class="value ok">SHA-256 4 zeros</span></div>
+<div class="metric"><span class="label">Assinatura HMAC</span><span class="value ok">ativa</span></div>
+</div>
+<button onclick="refresh()">Atualizar agora</button>
+</div>
+</main>
+<div class="footer">Brasil Soberano · painel iOS · v1.0</div>
+<script>
+const KEY='sara_node';
+let node=localStorage.getItem(KEY)||'';
+async function probe(url){
+ try{
+  const r=await fetch(url.replace(/\/$/,'') + '/sara/status',{signal:AbortSignal.timeout(4000)});
+  if(!r.ok) return null;
+  return await r.json();
+ }catch(e){return null;}
+}
+async function refresh(){
+ const url=prompt('URL do nó Sara Shield (Android/Termux):',node);
+ if(!url) return;
+ localStorage.setItem(KEY,url);
+ node=url;
+ const d=await probe(url);
+ if(!d){document.getElementById('offlineMsg').classList.add('show');document.getElementById('dashboard').style.display='none';document.getElementById('statusDot').className='dot';document.getElementById('nodeLabel').textContent='nó offline';return;}
+ document.getElementById('offlineMsg').classList.remove('show);
+ document.getElementById('dashboard').style.display='block';
+ document.getElementById('statusDot').className='dot live';
+ document.getElementById('nodeLabel').textContent=url.replace(/^https?:\/\//,'');}
+ document.getElementById('ep').textContent=d.endpoint||url;
+ document.getElementById('uptime').textContent=d.uptime||'—';
+ document.getElementById('reqs').textContent=d.requests??'—';
+ document.getElementById('bans').textContent=d.banned_ips??'0';
+ document.getElementById('hb').textContent=new Date().toLocaleTimeString('pt-BR');}
+ async function loadLog(){
+ if(!node) return;
+ try{
+  const r=await fetch(node.replace(/\/$/,'') + '/sara/activity',{signal:AbortSignal.timeout(4000)});
+  if(!r.ok) return;
+  const entries=await r.json();
+  const el=document.getElementById('log');
+  el.innerHTML='';
+  (entries||[]).slice(-30).reverse().forEach(e=>{
+   const div=document.createElement('div');div.className='entry';
+   div.innerHTML='<span class="ts">'+ (e.ts||'') +'</span> <span class="sev-'+(e.severity||'low')+'">'+ (e.event||'') +'</span> '+ (e.detail||'');}
+   el.appendChild(div);});
+ }catch(e){})}
+ setInterval(()=>{if(node){refresh();loadLog();}},30000);
+ if(node){refresh();loadLog();}
+</script>
+</body>
+</html>
